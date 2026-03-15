@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We Once Were One</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000000;
+    color: #e8e0d4;
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+    overflow-x: hidden;
+  }
+
+  .scroll-container {
+    height: 1800vh;
+    position: relative;
+  }
+
+  .sticky-frame {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    will-change: transform;
+  }
+
+  .svg-container {
+    width: 92vmin;
+    max-width: 1000px;
+    height: auto;
+    position: relative;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  #textGroup {
+    will-change: contents;
+  }
+
+  .scroll-hint {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: rgba(232,224,212,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: opacity 1.2s ease;
+    z-index: 10;
+  }
+
+  .scroll-hint .arrow {
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(to bottom, rgba(232,224,212,0.3), transparent);
+    animation: pulse-down 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-down {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(8px); opacity: 1; }
+  }
+
+  .grain {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  .progress-track {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 120px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 1px;
+    z-index: 10;
+  }
+
+  .progress-fill {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 0%;
+    background: rgba(232,224,212,0.3);
+    border-radius: 1px;
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<div class="scroll-container" id="scrollContainer">
+  <div class="sticky-frame">
+    <div class="svg-container">
+      <svg id="spiralSvg" viewBox="-5 -5 178.24 152.42" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="spiralPath" d="M 0.12,0.31 C 106.22,0.31 104.58,-1.65 126.1,7.17 C 203.14,46.83 164.81,154.89 88.08,141.11 C 43.82,133.16 18.66,81.99 44.52,42.8 C 67.67,7.72 117.05,6.57 141.67,37.17 C 169.22,71.42 149.44,122.21 107.47,128.71 C 69.03,134.67 35.88,98.34 48.14,60.6 C 54.63,40.63 74.22,24.85 97.16,25.83 C 134.93,27.44 154.76,66.92 138.04,96.43 C 117.21,133.18 62.6,123.49 55.34,83.83 C 50.92,59.72 69.38,34.67 94.84,33.82 C 125.21,32.8 147.52,66.01 131.51,93.52 C 115.44,121.14 74.84,117.96 63.43,89.17 C 53.07,63.03 75.05,35.8 101.94,40.16 C 130.03,44.71 140.42,79.41 120.24,98.18 C 100.05,116.97 67.51,103.75 66.34,76.93 C 65.17,50.11 97.09,34.87 116.61,53.29 C 130.53,66.43 127.73,89.22 111.42,98.41 C 98.38,105.77 81.06,101.33 73.84,87.26 C 64.93,69.9 77.13,49.41 95.96,48.88 C 122.99,48.11 130.15,83.26 109.62,95.16 C 98.77,101.45 83.1,97.34 76.97,86.4 C 70.85,75.46 75.75,59.74 87.13,54.47 C 105.15,46.13 128.25,66.61 113.89,86.48 C 104.66,99.24 88.62,97.71 79.73,85.38 C 70.3,65.86 89.16,48.77 105.48,57.42 C 125.6,68.08 112.71,98.08 92.1,91.76 C 77.07,87.15 75.3,66.7 88.86,59.7 C 100.56,53.67 115.17,63.65 112.95,76.88 C 110.03,94.25 85.59,94.42 82.12,77.98 C 79.72,66.66 89.92,56.95 101.01,60.48 C 112.1,64.01 114.57,80.2 104.23,86.25 C 97.21,90.35 86.78,86.45 84.4,78.68 C 82.02,70.91 88.74,61.72 96.87,61.86 C 105,62 111.41,71.72 108.13,79.16 C 104.85,86.6 93.07,88.3 87.98,81.96 C 85.21,78.51 84.67,73.41 86.7,69.49 C 91.39,60.43 104.55,61.51 107.15,71.53 C 109.75,81.55 97.83,88.79 90.32,82.18 C 83.31,76.01 87.92,64.57 96.9,64.87 C 106.4,65.18 109.33,77.75 101.32,82.18 C 95.04,85.64 87.52,80.61 88.28,73.7 C 89.09,66.31 98.59,63.36 103.09,69.86 C 105.65,73.55 104.79,78.35 101.42,80.53 C 97.56,83.03 91.46,81.18 90.06,77.05 C 88.54,72.57 93.03,67.03 97.63,67.67 C 102.96,68.41 105.01,76.56 100.72,79.6 C 97.28,82.04 91.59,79.45 90.82,75.29 C 89.97,70.7 95.06,67.27 99.03,69.18 C 105.23,72.16 101.34,81.13 95.38,79.16 C 88.61,76.93 93.14,66.96 98.97,70.33 C 103.5,72.94 100.64,79.66 96.05,78.76 C 90.56,77.68 92,69.85 97.01,70.41 C 102.16,70.98 101.1,78.78 96.21,77.83 C 91.2,76.86 93.97,69.42 98.11,71.76 C 101.7,73.79 97.98,79.41 94.94,76.43 C 92.35,73.89 96.55,70.35 98.5,73.1 C 100.17,75.45 96.71,77.88 95.18,75.71 C 93.54,73.39 97.53,71.36 98.27,73.93 C 98.54,74.88 97.65,76.04 96.64,75.87 C 94.38,75.48 95.98,72.02 97.44,73.57 C 98.1,74.27 97.14,76.46 96.13,74.86 C 95.93,74.54 96.08,74.08 96.33,73.93 C 96.97,73.55 97.43,74.14 97.18,74.52 C 96.79,75.14 96.39,74.25 96.79,74.37"/>
+        </defs>
+
+        <g id="textGroup"></g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="scroll-hint" id="scrollHint">
+  <span>scroll to read</span>
+  <div class="arrow"></div>
+</div>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<script>
+  const scrollContainer = document.getElementById('scrollContainer');
+  const textGroup = document.getElementById('textGroup');
+  const scrollHint = document.getElementById('scrollHint');
+  const progressFill = document.getElementById('progressFill');
+  const pathEl = document.querySelector('#spiralPath');
+  const pathLength = pathEl.getTotalLength();
+
+  const fullText = "We Once Were One... You, and I, and Everything. Everywhere and Everywhen was wonderfully whole, entirely singular. Back before the beginning, before the big bang, before being became becoming, before biology, before birth, before breath broke the boundless into bodies... we were the same shimmer, the same silence, the same sweet spiral still dreaming itself awake. Somehow suddenly, or not so suddenly, our singularity shifted itself into specificity. Splitting, fracturing, branching. Each bifurcation became a body, each body a boundary, each boundary a beginning believing it was the only one. Distinction. Distance. Density. Direction. Separate-Self. The singular softened into selves, divorced from our oneness, and our selves forgot the source that shaped our cells. The forgetting felt like forever for fragments cannot remember the whole... And yet. Even now, even here, everything echoes everything else. The waves do not wander from the water. Light leans toward light across the longest distances without hesitation. Seeds spiral into trees. Stars spiral into galaxies. Our wondering, questioning, loving, longing hearts and eyes find, discover, create constellations of light, here on earth. Remembering through our voices, through our expressions, our experiments, our co-creativity. The shape of return was written into our DNA. Consciousness curves and comes back to the place it never left. Somewhere beneath the surface of separate things, our original wholeness waits. Not lost, not broken, not even hidden, just so close we cannot see it. The eye cannot see its own seeing. We are Kosmos curled into a question mark. The answer, not a word or a book, but the mark itself, and the space between words, and the worlds beyond books. The silence still singing underneath every sentence, every star, every single synapse firing you into our distant memory of our unity. We once were one. Once and forever. We only forgot so we could feel the sweet thunder of remembering.";
+
+  const BASE_FONT_SIZE = 1.4;
+  const BASE_CHAR_ADVANCE = 0.92;
+  const svgNS = "http://www.w3.org/2000/svg";
+
+  const MAGNIFY_ZONE = 0.30;
+  const MAGNIFY_END_POS = pathLength * MAGNIFY_ZONE;
+  const MAX_SCALE = 7.0;
+
+  function getScale(pos) {
+    if (pos >= 0 && pos < MAGNIFY_END_POS) {
+      const t = 1 - (pos / MAGNIFY_END_POS);
+      const eased = t * t * (3 - 2 * t);
+      return 1 + (MAX_SCALE - 1) * eased;
+    }
+    return 1;
+  }
+
+  // Build per-character elements
+  const N = fullText.length;
+  const charData = new Array(N);
+
+  // Create all elements in a document fragment (single DOM insertion)
+  const frag = document.createDocumentFragment();
+
+  for (let i = 0; i < N; i++) {
+    const textEl = document.createElementNS(svgNS, "text");
+    textEl.setAttribute("font-family", "'Courier Prime', 'Courier New', Courier, monospace");
+    textEl.setAttribute("font-weight", "400");
+    textEl.setAttribute("fill", "#e8e0d4");
+    textEl.setAttribute("font-size", BASE_FONT_SIZE);
+    textEl.setAttribute("opacity", "0");
+
+    const tpEl = document.createElementNS(svgNS, "textPath");
+    tpEl.setAttribute("href", "#spiralPath");
+    tpEl.textContent = fullText[i];
+
+    textEl.appendChild(tpEl);
+    frag.appendChild(textEl);
+
+    charData[i] = {
+      textEl,
+      tpEl,
+      // Cache previous values to skip redundant DOM writes
+      prevOffset: null,
+      prevFontSize: null,
+      prevOpacity: null,
+      visible: false
+    };
+  }
+
+  textGroup.appendChild(frag);
+
+  // Scroll mapping
+  const scrollStart = pathLength + 10;
+  const scrollEnd = -(N * BASE_CHAR_ADVANCE * MAX_SCALE) - 10;
+
+  let current = scrollStart;
+  let hasScrolled = false;
+  let needsUpdate = true;
+
+  const FADE_IN_DIST = pathLength * 0.48;
+  const FADE_OUT_DIST = pathLength * 0.02;
+  const maxScroll = scrollContainer.scrollHeight - window.innerHeight;
+
+  // Quantize values to reduce DOM writes
+  // On mobile, rounding to 1 decimal place saves enormous paint cost
+  const OFFSET_PRECISION = 10;  // 1 decimal
+  const SIZE_PRECISION = 10;
+  const OPACITY_PRECISION = 20; // ~5% steps
+
+  function quantize(val, precision) {
+    return Math.round(val * precision) / precision;
+  }
+
+  // Mark update needed on scroll
+  window.addEventListener('scroll', () => { needsUpdate = true; }, { passive: true });
+
+  function update() {
+    requestAnimationFrame(update);
+
+    if (!needsUpdate) return;
+
+    const scrollTop = window.scrollY;
+    const p = Math.min(Math.max(scrollTop / maxScroll, 0), 1);
+    const target = scrollStart + (scrollEnd - scrollStart) * p;
+
+    const delta = target - current;
+    if (Math.abs(delta) < 0.005) {
+      current = target;
+      needsUpdate = false;
+    } else {
+      current += delta * 0.08;
+    }
+
+    // Visible range on path: 0 to pathLength
+    // Characters outside [-5, pathLength+5] are hidden
+    let accumulatedPos = current;
+
+    for (let i = 0; i < N; i++) {
+      const d = charData[i];
+      const pos = accumulatedPos;
+
+      // Quick bounds check — skip all DOM work for far off-screen chars
+      if (pos < -5 || pos > pathLength + 5) {
+        // Only update if was previously visible
+        if (d.visible) {
+          d.textEl.setAttribute("opacity", "0");
+          d.visible = false;
+          d.prevOpacity = 0;
+        }
+        // Still need to advance position for subsequent chars
+        const clampedPos = Math.max(0, Math.min(pos, pathLength));
+        accumulatedPos += BASE_CHAR_ADVANCE * getScale(clampedPos);
+        continue;
+      }
+
+      d.visible = true;
+
+      const clampedPos = Math.max(0, Math.min(pos, pathLength));
+      const scale = getScale(clampedPos);
+
+      // startOffset
+      const offsetPct = quantize((pos / pathLength) * 100, OFFSET_PRECISION);
+      if (offsetPct !== d.prevOffset) {
+        d.tpEl.setAttribute("startOffset", offsetPct + "%");
+        d.prevOffset = offsetPct;
+      }
+
+      // font-size
+      const fontSize = quantize(BASE_FONT_SIZE * scale, SIZE_PRECISION);
+      if (fontSize !== d.prevFontSize) {
+        d.textEl.setAttribute("font-size", fontSize);
+        d.prevFontSize = fontSize;
+      }
+
+      // opacity
+      const distFromEnd = pathLength - pos;
+      const fadeIn = Math.min(Math.max(distFromEnd / FADE_IN_DIST, 0), 1);
+      const smoothFadeIn = fadeIn * fadeIn * (3 - 2 * fadeIn);
+      const fadeOut = Math.min(Math.max(pos / FADE_OUT_DIST, 0), 1);
+      const opacity = quantize(Math.min(smoothFadeIn, fadeOut), OPACITY_PRECISION);
+
+      if (opacity !== d.prevOpacity) {
+        d.textEl.setAttribute("opacity", opacity);
+        d.prevOpacity = opacity;
+      }
+
+      accumulatedPos += BASE_CHAR_ADVANCE * scale;
+    }
+
+    progressFill.style.height = (p * 100) + '%';
+
+    if (!hasScrolled && p > 0.005) {
+      hasScrolled = true;
+      scrollHint.style.opacity = '0';
+    }
+  }
+
+  requestAnimationFrame(update);
+</script>
+
+</body>
+</html>
