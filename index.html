@@ -3,28 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Text on Spiral Path</title>
+<title>We Once Were One</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap');
-
-  :root {
-    --bg: #0a0a0f;
-    --path-color: rgba(255,255,255,0.06);
-    --text-color: #e8e0d4;
-    --accent: #c9a87c;
-  }
+  @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    background: var(--bg);
-    color: var(--text-color);
+    background: #000000;
+    color: #e8e0d4;
     font-family: 'Courier Prime', 'Courier New', Courier, monospace;
     overflow-x: hidden;
   }
 
   .scroll-container {
-    height: 500vh;
+    height: 1800vh;
     position: relative;
   }
 
@@ -40,8 +33,8 @@
   }
 
   .svg-container {
-    width: 90vw;
-    max-width: 1200px;
+    width: 92vmin;
+    max-width: 1000px;
     height: auto;
     position: relative;
   }
@@ -52,41 +45,33 @@
     overflow: visible;
   }
 
-  .spiral-path {
-    fill: none;
-    stroke: var(--path-color);
-    stroke-width: 1;
-    stroke-dasharray: 4 8;
-  }
-
   .scroll-hint {
     position: fixed;
     bottom: 32px;
     left: 50%;
     transform: translateX(-50%);
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.25);
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: rgba(232,224,212,0.3);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    transition: opacity 0.8s ease;
+    gap: 10px;
+    transition: opacity 1.2s ease;
     z-index: 10;
   }
 
   .scroll-hint .arrow {
     width: 1px;
-    height: 28px;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.25), transparent);
-    animation: pulse-down 2s ease-in-out infinite;
+    height: 32px;
+    background: linear-gradient(to bottom, rgba(232,224,212,0.3), transparent);
+    animation: pulse-down 2.4s ease-in-out infinite;
   }
 
   @keyframes pulse-down {
-    0%, 100% { transform: translateY(0); opacity: 0.6; }
-    50% { transform: translateY(6px); opacity: 1; }
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(8px); opacity: 1; }
   }
 
   .grain {
@@ -95,22 +80,10 @@
     width: 100%; height: 100%;
     pointer-events: none;
     z-index: 100;
-    opacity: 0.035;
+    opacity: 0.025;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
     background-repeat: repeat;
     background-size: 256px 256px;
-  }
-
-  .ambient-glow {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(ellipse at center, rgba(201,168,124,0.06) 0%, transparent 70%);
-    pointer-events: none;
-    border-radius: 50%;
   }
 
   .progress-track {
@@ -120,7 +93,7 @@
     transform: translateY(-50%);
     width: 2px;
     height: 120px;
-    background: rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.04);
     border-radius: 1px;
     z-index: 10;
   }
@@ -130,9 +103,8 @@
     top: 0;
     width: 100%;
     height: 0%;
-    background: var(--accent);
+    background: rgba(232,224,212,0.3);
     border-radius: 1px;
-    transition: height 0.1s ease-out;
     opacity: 0.5;
   }
 </style>
@@ -143,16 +115,12 @@
 
 <div class="scroll-container" id="scrollContainer">
   <div class="sticky-frame">
-    <div class="ambient-glow"></div>
     <div class="svg-container">
-      <svg id="spiralSvg" viewBox="0 0 1366 911" xmlns="http://www.w3.org/2000/svg">
+      <svg id="spiralSvg" viewBox="-5 -5 178.24 152.42" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <path id="spiralPath"
-            d="M81.22,127.67c579.83,0,397.72,491.92,621.7,632.17,223.98,140.25,613.33,62.8,579.83-274.22-33.49-337.02-439.59-401.91-548.44-240.73-108.85,161.18-69.08,521.22,192.58,477.26,261.66-43.96,349.58-265.84,261.66-380.97-87.92-115.13-328.64-194.67-378.88-94.2-50.24,100.48-129.78,387.25,25.12,374.69,154.9-12.56,286.78-96.29,194.67-184.21-92.1-87.92-146.53-200.95-175.83-94.2-29.31,106.76-98.38,180.02-41.87,192.58,56.52,12.56,164.11-2.65,153.23-58.89s-86.24-114.85-94.62-72.99c-8.37,41.87-50.24,106.76,2.09,87.92"
-          />
+          <path id="spiralPath" d="M 0.12,0.31 C 106.22,0.31 104.58,-1.65 126.1,7.17 C 203.14,46.83 164.81,154.89 88.08,141.11 C 43.82,133.16 18.66,81.99 44.52,42.8 C 67.67,7.72 117.05,6.57 141.67,37.17 C 169.22,71.42 149.44,122.21 107.47,128.71 C 69.03,134.67 35.88,98.34 48.14,60.6 C 54.63,40.63 74.22,24.85 97.16,25.83 C 134.93,27.44 154.76,66.92 138.04,96.43 C 117.21,133.18 62.6,123.49 55.34,83.83 C 50.92,59.72 69.38,34.67 94.84,33.82 C 125.21,32.8 147.52,66.01 131.51,93.52 C 115.44,121.14 74.84,117.96 63.43,89.17 C 53.07,63.03 75.05,35.8 101.94,40.16 C 130.03,44.71 140.42,79.41 120.24,98.18 C 100.05,116.97 67.51,103.75 66.34,76.93 C 65.17,50.11 97.09,34.87 116.61,53.29 C 130.53,66.43 127.73,89.22 111.42,98.41 C 98.38,105.77 81.06,101.33 73.84,87.26 C 64.93,69.9 77.13,49.41 95.96,48.88 C 122.99,48.11 130.15,83.26 109.62,95.16 C 98.77,101.45 83.1,97.34 76.97,86.4 C 70.85,75.46 75.75,59.74 87.13,54.47 C 105.15,46.13 128.25,66.61 113.89,86.48 C 104.66,99.24 88.62,97.71 79.73,85.38 C 70.3,65.86 89.16,48.77 105.48,57.42 C 125.6,68.08 112.71,98.08 92.1,91.76 C 77.07,87.15 75.3,66.7 88.86,59.7 C 100.56,53.67 115.17,63.65 112.95,76.88 C 110.03,94.25 85.59,94.42 82.12,77.98 C 79.72,66.66 89.92,56.95 101.01,60.48 C 112.1,64.01 114.57,80.2 104.23,86.25 C 97.21,90.35 86.78,86.45 84.4,78.68 C 82.02,70.91 88.74,61.72 96.87,61.86 C 105,62 111.41,71.72 108.13,79.16 C 104.85,86.6 93.07,88.3 87.98,81.96 C 85.21,78.51 84.67,73.41 86.7,69.49 C 91.39,60.43 104.55,61.51 107.15,71.53 C 109.75,81.55 97.83,88.79 90.32,82.18 C 83.31,76.01 87.92,64.57 96.9,64.87 C 106.4,65.18 109.33,77.75 101.32,82.18 C 95.04,85.64 87.52,80.61 88.28,73.7 C 89.09,66.31 98.59,63.36 103.09,69.86 C 105.65,73.55 104.79,78.35 101.42,80.53 C 97.56,83.03 91.46,81.18 90.06,77.05 C 88.54,72.57 93.03,67.03 97.63,67.67 C 102.96,68.41 105.01,76.56 100.72,79.6 C 97.28,82.04 91.59,79.45 90.82,75.29 C 89.97,70.7 95.06,67.27 99.03,69.18 C 105.23,72.16 101.34,81.13 95.38,79.16 C 88.61,76.93 93.14,66.96 98.97,70.33 C 103.5,72.94 100.64,79.66 96.05,78.76 C 90.56,77.68 92,69.85 97.01,70.41 C 102.16,70.98 101.1,78.78 96.21,77.83 C 91.2,76.86 93.97,69.42 98.11,71.76 C 101.7,73.79 97.98,79.41 94.94,76.43 C 92.35,73.89 96.55,70.35 98.5,73.1 C 100.17,75.45 96.71,77.88 95.18,75.71 C 93.54,73.39 97.53,71.36 98.27,73.93 C 98.54,74.88 97.65,76.04 96.64,75.87 C 94.38,75.48 95.98,72.02 97.44,73.57 C 98.1,74.27 97.14,76.46 96.13,74.86 C 95.93,74.54 96.08,74.08 96.33,73.93 C 96.97,73.55 97.43,74.14 97.18,74.52 C 96.79,75.14 96.39,74.25 96.79,74.37"/>
         </defs>
 
-        <use href="#spiralPath" class="spiral-path"/>
         <g id="textGroup"></g>
       </svg>
     </div>
@@ -160,7 +128,7 @@
 </div>
 
 <div class="scroll-hint" id="scrollHint">
-  <span>scroll to animate</span>
+  <span>scroll to read</span>
   <div class="arrow"></div>
 </div>
 
@@ -176,22 +144,28 @@
   const pathEl = document.querySelector('#spiralPath');
   const pathLength = pathEl.getTotalLength();
 
-  const fullText = "The path winds inward like a thought returning to itself · through loops of meaning and echoes of form · each curve a question folding into the next · spiraling toward some quiet center where words dissolve into pure geometry · and the line between language and shape grows thin · until all that remains is the trace of movement · a whisper caught in the arc of becoming · descending gently into the stillness at the heart of the spiral · where every ending is also a beginning · ";
+  console.log('Path length:', pathLength);
 
-  const BASE_FONT_SIZE = 14;
-  const BASE_CHAR_ADVANCE = 9; // monospace base advance in px at base font size
+  const fullText = "We Once Were One... You, and I, and Everything. Everywhere and Everywhen was wonderfully whole, entirely singular. Back before the beginning, before the big bang, before being became becoming, before biology, before birth, before breath broke the boundless into bodies... we were the same shimmer, the same silence, the same sweet spiral still dreaming itself awake. Somehow suddenly, or not so suddenly, our singularity shifted itself into specificity. Splitting, fracturing, branching. Each bifurcation became a body, each body a boundary, each boundary a beginning believing it was the only one. Distinction. Distance. Density. Direction. Separate-Self. The singular softened into selves, divorced from our oneness, and our selves forgot the source that shaped our cells. The forgetting felt like forever for fragments cannot remember the whole... And yet. Even now, even here, everything echoes everything else. The waves do not wander from the water. Light leans toward light across the longest distances without hesitation. Seeds spiral into trees. Stars spiral into galaxies. Our wondering, questioning, loving, longing hearts and eyes find, discover, create constellations of light, here on earth. Remembering through our voices, through our expressions, our experiments, our co-creativity. The shape of return was written into our DNA. Consciousness curves and comes back to the place it never left. Somewhere beneath the surface of separate things, our original wholeness waits. Not lost, not broken, not even hidden, just so close we cannot see it. The eye cannot see its own seeing. We are Kosmos curled into a question mark. The answer, not a word or a book, but the mark itself, and the space between words, and the worlds beyond books. The silence still singing underneath every sentence, every star, every single synapse firing you into our distant memory of our unity. We once were one. Once and forever. We only forgot so we could feel the sweet thunder of remembering.";
+
+  // Reversed path: pos 0 = outer edge (top-left), pathLength = center.
+  // Text scrolls from high pos toward low pos (enters at center, exits at outer edge).
+  // Reader sees text first at high pos (center) → long fade-in there
+  // Text exits at low pos (outer edge) → short fade-out, magnification
+
+  const BASE_FONT_SIZE = 1.4;
+  const BASE_CHAR_ADVANCE = 0.92;
   const svgNS = "http://www.w3.org/2000/svg";
 
-  // Magnification at the START (outer entry) of the path, 25% zone
-  const MAGNIFY_ZONE = 0.25;
-  const MAGNIFY_END = pathLength * MAGNIFY_ZONE;
-  const MAX_SCALE = 3.2;
+  // Magnification at the start of the path (outer edge, low pos values)
+  const MAGNIFY_ZONE = 0.30;
+  const MAGNIFY_END_POS = pathLength * MAGNIFY_ZONE;
+  const MAX_SCALE = 7.0;
 
-  // Precompute scale for a given path position
   function getScale(pos) {
-    if (pos >= 0 && pos < MAGNIFY_END) {
-      const zoneT = 1 - (pos / MAGNIFY_END);
-      const eased = zoneT * zoneT * (3 - 2 * zoneT);
+    if (pos >= 0 && pos < MAGNIFY_END_POS) {
+      const t = 1 - (pos / MAGNIFY_END_POS);
+      const eased = t * t * (3 - 2 * t);
       return 1 + (MAX_SCALE - 1) * eased;
     }
     return 1;
@@ -215,24 +189,20 @@
     textEl.appendChild(tpEl);
     textGroup.appendChild(textEl);
 
-    charData.push({
-      char: fullText[i],
-      textEl,
-      tpEl,
-      pathPos: 0,    // will be computed dynamically
-    });
+    charData.push({ textEl, tpEl });
   }
 
-  // Scroll mapping
-  const scrollStart = pathLength + 100;
-  const scrollEnd = -(fullText.length * BASE_CHAR_ADVANCE * MAX_SCALE) - 100;
+  // Scroll: text starts at the end of the path (center) and scrolls toward start (outer)
+  const scrollStart = pathLength + 10;
+  const scrollEnd = -(fullText.length * BASE_CHAR_ADVANCE * MAX_SCALE) - 10;
 
   let current = scrollStart;
-  let target = scrollStart;
   let hasScrolled = false;
 
-  const FADE_IN_DIST = pathLength * 0.03;
-  const FADE_OUT_DIST = pathLength * 0.06;
+  // Fade-in near pathLength (center, where text first appears): very long (48%)
+  // Fade-out near pos 0 (outer edge, where text exits): short (2%)
+  const FADE_IN_DIST = pathLength * 0.48;
+  const FADE_OUT_DIST = pathLength * 0.02;
 
   function getProgress() {
     const st = window.scrollY;
@@ -242,55 +212,45 @@
 
   function update() {
     const p = getProgress();
-    target = scrollStart + (scrollEnd - scrollStart) * p;
-    current += (target - current) * 0.12;
+    const target = scrollStart + (scrollEnd - scrollStart) * p;
 
-    // Key insight: because characters in the magnified zone are bigger,
-    // their advance (spacing) must also be bigger. We need to place each
-    // character by accumulating scaled advances, not fixed offsets.
-    //
-    // We walk through characters, placing each one at an accumulated
-    // path position. The advance for each character depends on the scale
-    // at its current position — which depends on where it is — so we
-    // iterate and accumulate.
+    current += (target - current) * 0.08;
+    if (Math.abs(target - current) < 0.005) current = target;
 
-    let accumulatedPos = current; // path position of first character
+    let accumulatedPos = current;
 
     for (let i = 0; i < charData.length; i++) {
       const d = charData[i];
       const pos = accumulatedPos;
-      d.pathPos = pos;
 
-      // Set position
       d.tpEl.setAttribute("startOffset", ((pos / pathLength) * 100) + "%");
 
-      // Compute scale at this position
-      const scale = (pos >= 0 && pos <= pathLength) ? getScale(pos) : 1;
-
-      // Font size
+      const clampedPos = Math.max(0, Math.min(pos, pathLength));
+      const scale = getScale(clampedPos);
       const fontSize = BASE_FONT_SIZE * scale;
-      d.textEl.setAttribute("font-size", fontSize.toFixed(1));
+      d.textEl.setAttribute("font-size", fontSize.toFixed(2));
 
-      // Advance to next character: spacing scales with the font
-      const charAdvance = BASE_CHAR_ADVANCE * scale;
-      accumulatedPos += charAdvance;
+      accumulatedPos += BASE_CHAR_ADVANCE * scale;
 
-      // Off-path: hide
-      if (pos < -30 || pos > pathLength + 30) {
+      if (pos < -5 || pos > pathLength + 5) {
         d.textEl.setAttribute("opacity", "0");
         continue;
       }
 
-      // Opacity: fade at edges
-      const fadeIn = Math.min(Math.max(pos / FADE_IN_DIST, 0), 1);
-      const fadeOut = Math.min(Math.max((pathLength - pos) / FADE_OUT_DIST, 0), 1);
-      const alpha = Math.min(fadeIn, fadeOut);
-      d.textEl.setAttribute("opacity", alpha.toFixed(2));
+      // Fade-in: text appears near pathLength (center) — long gradual
+      const distFromEnd = pathLength - pos;
+      const fadeIn = Math.min(Math.max(distFromEnd / FADE_IN_DIST, 0), 1);
+      const smoothFadeIn = fadeIn * fadeIn * (3 - 2 * fadeIn);
+
+      // Fade-out: text exits near pos 0 (outer edge) — short
+      const fadeOut = Math.min(Math.max(pos / FADE_OUT_DIST, 0), 1);
+
+      d.textEl.setAttribute("opacity", Math.min(smoothFadeIn, fadeOut).toFixed(3));
     }
 
     progressFill.style.height = (p * 100) + '%';
 
-    if (!hasScrolled && p > 0.01) {
+    if (!hasScrolled && p > 0.005) {
       hasScrolled = true;
       scrollHint.style.opacity = '0';
     }
